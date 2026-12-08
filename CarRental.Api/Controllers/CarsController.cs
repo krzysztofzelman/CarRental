@@ -20,6 +20,7 @@ namespace CarRental.Api.Controllers
         {
             return _context.Cars.ToList();
         }
+
         [HttpGet("{id}")]
         public ActionResult<Car> GetById(int id)
         {
@@ -28,6 +29,39 @@ namespace CarRental.Api.Controllers
             {
                 return NotFound();
             }
+            return Ok(car);
+        }
+
+        [HttpPost]
+        public void AddCar(Car car)
+        {
+            _context.Cars.Add(car);
+            _context.SaveChanges();
+        }
+
+        [HttpDelete("{id}")]
+        public ActionResult DeleteCar(int id)
+        {
+            var car = _context.Cars.Find(id);
+            if (car == null)
+            {
+                return NotFound();
+            }
+
+            _context.Cars.Remove(car);
+            _context.SaveChanges();
+            return Ok(car);
+        }
+        [HttpPut("{id}")]
+        public ActionResult UpdateCar(int id, Car updatedCar)
+        {
+            var car = _context.Cars.Find(id);
+            if (car == null)
+            {
+                return NotFound();
+            }
+            car.Brand = updatedCar.Brand;
+            _context.SaveChanges();
             return Ok(car);
         }
     }
