@@ -20,5 +20,15 @@ namespace CarRental.Api.Controllers
         {
             return _context.Cars.ToList();
         }
+        [HttpGet("{id}")]
+        public ActionResult<Car> GetById(int id)
+        {
+            var car = _context.Cars.Find(id);
+            if (car == null)
+            {
+                return NotFound();
+            }
+            return Ok(car);
+        }
     }
 }
