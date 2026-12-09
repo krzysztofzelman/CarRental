@@ -33,10 +33,15 @@ namespace CarRental.Api.Controllers
         }
 
         [HttpPost]
-        public void AddCar(Car car)
+        public ActionResult AddCar(Car car)
         {
-            _context.Cars.Add(car);
-            _context.SaveChanges();
+            if (car.DailyPrice <= 0)
+            {
+                return BadRequest("Price ccannot be negatigve.");
+            }
+                _context.Cars.Add(car);
+                _context.SaveChanges();
+                return Ok(car);            
         }
 
         [HttpDelete("{id}")]
@@ -60,7 +65,14 @@ namespace CarRental.Api.Controllers
             {
                 return NotFound();
             }
+            if (updatedCar.DailyPrice <= 0)
+            {
+                return BadRequest("Price must be greater than zero.");
+            }
             car.Brand = updatedCar.Brand;
+            car.Model = updatedCar.Model;
+            car.DailyPrice = updatedCar.DailyPrice;
+            car.IsAvailable = updatedCar.IsAvailable;
             _context.SaveChanges();
             return Ok(car);
         }

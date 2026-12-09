@@ -1,6 +1,40 @@
 @CarRental.Api_HostAddress = http://localhost:5133
 
-GET {{CarRental.Api_HostAddress}}/weatherforecast/
+### Get all cars
+GET {{CarRental.Api_HostAddress}}/Cars
+Accept: application/json
+
+### Get car by ID
+GET {{CarRental.Api_HostAddress}}/Cars/4
+Accept: application/json
+
+### Add car
+POST {{CarRental.Api_HostAddress}}/Cars
+Content-Type: application/json
+
+{
+    "brand": "BMW",
+    "model": "X5",
+    "dailyPrice": 150,
+    "isAvailable": true
+}
+
+### Update car
+PUT {{CarRental.Api_HostAddress}}/Cars/4
+Content-Type: application/json
+
+{
+    "brand": "Mercedes",
+    "model": "C200",
+    "dailyPrice": 300,
+    "isAvailable": true
+}
+
+### Delete car
+DELETE {{CarRental.Api_HostAddress}}/Cars/4
+
+### Get non-existing car
+GET {{CarRental.Api_HostAddress}}/Cars/999
 Accept: application/json
 
 ###
