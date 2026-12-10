@@ -27,7 +27,7 @@ namespace CarRental.Api.Controllers
             var car = _context.Cars.Find(id);
             if (car == null)
             {
-                return NotFound();
+                return NotFound($"Car not found {id}.");
             }
             return Ok(car);
         }
@@ -50,7 +50,7 @@ namespace CarRental.Api.Controllers
             var car = _context.Cars.Find(id);
             if (car == null)
             {
-                return NotFound();
+                return NotFound($"Car with ID {id} not found.");
             }
 
             _context.Cars.Remove(car);
@@ -63,7 +63,7 @@ namespace CarRental.Api.Controllers
             var car = _context.Cars.Find(id);
             if (car == null)
             {
-                return NotFound();
+                return NotFound($"Car with ID {id} updated.");
             }
             if (updatedCar.DailyPrice <= 0)
             {
