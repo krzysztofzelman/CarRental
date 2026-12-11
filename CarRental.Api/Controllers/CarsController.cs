@@ -18,7 +18,18 @@ namespace CarRental.Api.Controllers
         [HttpGet]
         public IEnumerable<Car> Get()
         {
-            return _context.Cars.ToList();
+            return _context.Cars
+                .OrderBy(car => car.Id)
+                .Take(10)
+                .ToList();
+        }
+
+        [HttpGet("statistics")]
+        public ActionResult GetStatistics()
+        {
+            int totalCars = _context.Cars.Count();
+
+            return Ok(totalCars);
         }
 
         [HttpGet("{id}")]

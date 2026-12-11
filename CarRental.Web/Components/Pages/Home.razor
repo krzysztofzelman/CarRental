@@ -4,13 +4,43 @@
 
 <h1>Car Rental</h1>
 
-@foreach (Car car in cars)
-{
-    <p>@car.Id @car.Brand @car.Model - @car.DailyPrice PLN</p>
-}
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Daily price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (Car car in cars)
+        {
+            <tr>
+                <td>@car.Id</td>
+                <td>@car.Brand</td>
+                <td>@car.Model</td>
+                <td>@car.DailyPrice PLN</td>
+
+                @if (car.IsAvailable)
+                {
+                    <td>Available</td>
+                }
+                else
+                {
+                    <td>Unavailable</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
 
 @code {
     private List<Car> cars = new List<Car>();
+
+    private int availableCars = 0;
 
     protected override async Task OnInitializedAsync()
     {

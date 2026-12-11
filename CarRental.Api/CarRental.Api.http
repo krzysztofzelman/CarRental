@@ -20,13 +20,13 @@ Content-Type: application/json
 }
 
 ### Update car
-PUT {{CarRental.Api_HostAddress}}/Cars/4
+PUT {{CarRental.Api_HostAddress}}/Cars/2
 Content-Type: application/json
 
 {
-    "brand": "Mercedes",
-    "model": "C200",
-    "dailyPrice": 300,
+    "brand": "Audi",
+    "model": "Q5",
+    "dailyPrice": 250,
     "isAvailable": true
 }
 
