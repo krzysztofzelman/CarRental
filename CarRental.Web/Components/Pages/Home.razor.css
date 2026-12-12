@@ -1,0 +1,26 @@
+﻿.bg-light {
+    background-color: transparent !important;
+}
+
+.card {
+    border: 1px solid #e2e8f0 !important;
+}
+
+.badge {
+    padding: 7px 12px;
+    font-weight: 500;
+}
+
+.text-bg-success {
+    background-color: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.text-bg-danger {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.col-md-4:first-child h2 {
+    color: #2563eb;
+}

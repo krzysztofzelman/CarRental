@@ -43,6 +43,17 @@ namespace CarRental.Api.Controllers
             return Ok(car);
         }
 
+        [HttpGet("search")]
+
+        public ActionResult Search(string brand)
+        {
+            var cars = _context.Cars
+                .Where(car => car.Brand == brand)
+                .OrderByDescending(car => car.DailyPrice)
+                .ToList();
+            return Ok(cars);
+        }
+
         [HttpPost]
         public ActionResult AddCar(Car car)
         {
@@ -88,5 +99,6 @@ namespace CarRental.Api.Controllers
             _context.SaveChanges();
             return Ok(car);
         }
+        
     }
 }
