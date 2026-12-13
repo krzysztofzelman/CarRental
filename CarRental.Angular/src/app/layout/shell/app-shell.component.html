@@ -1,0 +1,21 @@
+<mat-sidenav-container class="shell" autosize>
+  <mat-sidenav
+    class="shell__sidenav"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="sidenavOpen()"
+    (openedChange)="sidenavOpen.set($event)"
+  >
+    <app-sidebar (navigate)="onNavigate()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell__content">
+    <app-topbar
+      [sectionTitleKey]="sectionTitleKey()"
+      [isMobile]="isMobile()"
+      (menuClick)="toggleSidenav()"
+    />
+    <main class="shell__page">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

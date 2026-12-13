@@ -1,0 +1,109 @@
+.dialog-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 22px 24px 6px;
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--app-text);
+}
+
+.dialog-subtitle {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--app-text-muted);
+}
+
+.dialog-content {
+  padding-top: 10px;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 34px 12px;
+  color: var(--app-text-muted);
+  font-size: 0.88rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.detail-grid__item {
+  background: var(--app-card-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  padding: 11px 14px;
+  min-width: 0;
+}
+
+.detail-grid__item--wide {
+  grid-column: 1 / -1;
+}
+
+dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+}
+
+dd {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--app-text);
+  overflow-wrap: anywhere;
+}
+
+dd.strong {
+  font-weight: 650;
+}
+
+dd.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+dd.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dialog-actions {
+  padding: 14px 24px 22px;
+  gap: 8px;
+}
+
+.danger-button {
+  color: var(--app-danger-text) !important;
+  border-color: var(--app-danger-border) !important;
+}
+
+.danger-button app-icon {
+  margin-right: 6px;
+}
+
+@media (max-width: 520px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-title {
+    padding: 18px 18px 4px;
+  }
+
+  .dialog-actions {
+    padding: 12px 18px 18px;
+    flex-wrap: wrap;
+  }
+}

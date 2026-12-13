@@ -1,0 +1,77 @@
+<ng-container *transloco="let t">
+  <div class="table-scroll" #scroll>
+    <table mat-table [dataSource]="cars()" class="vehicle-table">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>{{ t('common.id') }}</th>
+        <td mat-cell *matCellDef="let car" class="cell-id">#{{ car.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="brand">
+        <th mat-header-cell *matHeaderCellDef>{{ t('common.brand') }}</th>
+        <td mat-cell *matCellDef="let car" class="cell-brand">{{ car.brand }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="model">
+        <th mat-header-cell *matHeaderCellDef>{{ t('common.model') }}</th>
+        <td mat-cell *matCellDef="let car">{{ car.model }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dailyPrice">
+        <th mat-header-cell *matHeaderCellDef>{{ t('common.dailyPrice') }}</th>
+        <td mat-cell *matCellDef="let car" class="cell-price">
+          {{ car.dailyPrice | pln: locale() }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ t('common.status') }}</th>
+        <td mat-cell *matCellDef="let car">
+          <app-status-pill [available]="car.isAvailable" />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="cell-actions">{{ t('common.actions') }}</th>
+        <td mat-cell *matCellDef="let car" class="cell-actions">
+          <div class="row-actions">
+            <button
+              mat-icon-button
+              type="button"
+              class="row-action"
+              [matTooltip]="t('common.viewDetails')"
+              [attr.aria-label]="t('common.viewDetails') + ' #' + car.id"
+              (click)="details.emit(car)"
+            >
+              <app-icon name="eye" [size]="18" />
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              class="row-action"
+              [disabled]="actionsDisabled()"
+              [matTooltip]="t('common.edit')"
+              [attr.aria-label]="t('common.edit') + ' #' + car.id"
+              (click)="edit.emit(car)"
+            >
+              <app-icon name="edit" [size]="18" />
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              class="row-action row-action--danger"
+              [disabled]="actionsDisabled()"
+              [matTooltip]="t('common.delete')"
+              [attr.aria-label]="t('common.delete') + ' #' + car.id"
+              (click)="delete.emit(car)"
+            >
+              <app-icon name="trash" [size]="18" />
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+  </div>
+</ng-container>

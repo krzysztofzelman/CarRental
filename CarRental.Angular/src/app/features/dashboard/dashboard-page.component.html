@@ -1,0 +1,98 @@
+<ng-container *transloco="let t">
+  <div class="page-load">
+    <app-page-header [title]="t('dashboard.title')" [subtitle]="t('dashboard.subtitle')">
+      <a mat-flat-button color="primary" routerLink="/vehicles" class="header-action">
+        <span class="button-content">
+          {{ t('dashboard.manageFleet') }}
+          <app-icon name="arrow-right" [size]="17" />
+        </span>
+      </a>
+    </app-page-header>
+
+    @if (loading()) {
+      <div class="state-panel surface-card" role="status">
+        <mat-spinner diameter="32" />
+        <span>{{ t('common.loading') }}</span>
+      </div>
+    } @else if (error(); as loadError) {
+      <app-error-state
+        [error]="loadError"
+        [titleKey]="'dashboard.errorTitle'"
+        (retry)="load()"
+      />
+    } @else {
+      <section class="stats-grid">
+        @for (card of stats(); track card.key) {
+          <article class="stat-card surface-card" [attr.data-tone]="card.tone">
+            <span class="stat-card__icon">
+              <app-icon [name]="card.icon" [size]="22" />
+            </span>
+            <div class="stat-card__body">
+              <span class="stat-card__label">{{ t('dashboard.' + card.labelKey) }}</span>
+              <span class="stat-card__value">{{ card.value | appNumber: locale() }}</span>
+              <span class="stat-card__caption">{{ t('dashboard.' + card.captionKey) }}</span>
+            </div>
+          </article>
+        }
+      </section>
+
+      <p class="scope-note">
+        <app-icon name="info" [size]="16" />
+        <span>{{ t('dashboard.scopeNote') }}</span>
+      </p>
+
+      <section class="panel surface-card">
+        <header class="panel__header">
+          <div>
+            <h2>{{ t('dashboard.tableTitle') }}</h2>
+            <p>{{ t('dashboard.tableSubtitle') }}</p>
+          </div>
+        </header>
+
+        @if (cars().length === 0) {
+          <app-empty-state
+            icon="car"
+            [title]="t('dashboard.emptyTitle')"
+            [message]="t('dashboard.emptyMessage')"
+          />
+        } @else {
+          <div class="table-scroll">
+            <table mat-table [dataSource]="cars()" class="fleet-table">
+              <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef>{{ t('common.id') }}</th>
+                <td mat-cell *matCellDef="let car" class="cell-id">#{{ car.id }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="brand">
+                <th mat-header-cell *matHeaderCellDef>{{ t('common.brand') }}</th>
+                <td mat-cell *matCellDef="let car" class="cell-brand">{{ car.brand }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="model">
+                <th mat-header-cell *matHeaderCellDef>{{ t('common.model') }}</th>
+                <td mat-cell *matCellDef="let car">{{ car.model }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="dailyPrice">
+                <th mat-header-cell *matHeaderCellDef>{{ t('common.dailyPrice') }}</th>
+                <td mat-cell *matCellDef="let car" class="cell-price">
+                  {{ car.dailyPrice | pln: locale() }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>{{ t('common.status') }}</th>
+                <td mat-cell *matCellDef="let car">
+                  <app-status-pill [available]="car.isAvailable" />
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+          </div>
+        }
+      </section>
+    }
+  </div>
+</ng-container>

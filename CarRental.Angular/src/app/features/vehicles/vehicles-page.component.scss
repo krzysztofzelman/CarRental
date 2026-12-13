@@ -1,0 +1,169 @@
+:host {
+  display: block;
+}
+
+.button-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 16px 24px;
+  align-items: end;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.filters__search {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.filters__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.filters__filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filters__filter mat-form-field {
+  flex: 1;
+}
+
+.refresh-button {
+  color: var(--app-text-muted);
+  flex: none;
+}
+
+.search-error {
+  grid-column: 1;
+  margin: -8px 0 0;
+  color: var(--app-danger-text);
+  font-size: 0.8rem;
+}
+
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 0 4px 10px;
+  color: var(--app-text-muted);
+  font-size: 0.8rem;
+}
+
+.list-meta__count {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--app-text);
+  overflow-wrap: anywhere;
+}
+
+.list-meta__note {
+  min-width: 0;
+  text-align: right;
+  max-width: 52ch;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 24px;
+  color: var(--app-text-muted);
+  font-size: 0.9rem;
+}
+
+.state-error {
+  padding: 18px;
+}
+
+.empty-action {
+  margin-top: 14px;
+}
+
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 4px 0;
+  color: var(--app-text-muted);
+  font-size: 0.76rem;
+}
+
+/*
+ * The permanent sidebar returns above 1024 px and leaves roughly 760 px of
+ * panel at a 1025 px viewport, so the two-column filter row must collapse
+ * earlier than the shell's mobile breakpoint.
+ */
+@media (max-width: 1240px) {
+  .filters {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .filters__filter {
+    max-width: 320px;
+  }
+
+  .search-error {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-action {
+    width: 100%;
+  }
+
+  .filters {
+    padding: 14px;
+  }
+
+  .filters__search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters__buttons {
+    padding-top: 0;
+  }
+
+  .filters__filter {
+    max-width: none;
+  }
+
+  .list-meta {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .list-meta__note {
+    text-align: left;
+  }
+}

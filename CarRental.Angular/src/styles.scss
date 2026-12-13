@@ -1,0 +1,367 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: (system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif),
+        brand-family: (system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif),
+      ),
+      density: 0,
+    ),
+    (
+      primary: #2563eb,
+      on-primary: #ffffff,
+      primary-container: #dbeafe,
+      on-primary-container: #172554,
+      secondary: #64748b,
+      on-secondary: #ffffff,
+      secondary-container: #e2e8f0,
+      on-secondary-container: #0f172a,
+      tertiary: #1d4ed8,
+      on-tertiary: #ffffff,
+      surface: #ffffff,
+      on-surface: #0f172a,
+      surface-variant: #f1f5f9,
+      on-surface-variant: #475569,
+      surface-dim: #f1f5f9,
+      surface-bright: #ffffff,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #f8fafc,
+      surface-container: #ffffff,
+      surface-container-high: #f1f5f9,
+      surface-container-highest: #e2e8f0,
+      outline: #cbd5e1,
+      outline-variant: #e2e8f0,
+      inverse-surface: #101827,
+      inverse-on-surface: #f8fafc,
+      error: #b91c1c,
+      on-error: #ffffff,
+      error-container: #fee2e2,
+      on-error-container: #7f1d1d,
+      scrim: #0f172a,
+    )
+  );
+}
+
+html.dark-theme {
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: dark,
+      ),
+      typography: (
+        plain-family: (system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif),
+        brand-family: (system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif),
+      ),
+      density: 0,
+    ),
+    (
+      primary: #2563eb,
+      on-primary: #ffffff,
+      primary-container: #1e3a8a,
+      on-primary-container: #dbeafe,
+      secondary: #94a3b8,
+      on-secondary: #0b1220,
+      secondary-container: #1e293b,
+      on-secondary-container: #e2e8f0,
+      tertiary: #60a5fa,
+      on-tertiary: #0b1220,
+      surface: #111a2b,
+      on-surface: #e2e8f0,
+      surface-variant: #1e293b,
+      on-surface-variant: #94a3b8,
+      surface-dim: #0b1220,
+      surface-bright: #1e293b,
+      surface-container-lowest: #0b1220,
+      surface-container-low: #0f172a,
+      surface-container: #111a2b,
+      surface-container-high: #182235,
+      surface-container-highest: #1e293b,
+      outline: #334155,
+      outline-variant: #1e293b,
+      inverse-surface: #e2e8f0,
+      inverse-on-surface: #0f172a,
+      error: #f87171,
+      on-error: #450a0a,
+      error-container: #7f1d1d,
+      on-error-container: #fee2e2,
+      scrim: #020617,
+    )
+  );
+}
+
+:root {
+  --app-font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --app-topbar: #101827;
+  --app-topbar-muted: #94a3b8;
+  --app-topbar-border: rgb(148 163 184 / 0.16);
+  --app-sidebar: #182235;
+  --app-sidebar-active: #293d59;
+  --app-sidebar-text: #cbd5e1;
+  --app-sidebar-muted: #94a3b8;
+
+  --app-bg: #f1f5f9;
+  --app-card: #ffffff;
+  --app-card-subtle: #f8fafc;
+
+  --app-primary: #2563eb;
+  --app-primary-hover: #1d4ed8;
+  --app-primary-soft: #dbeafe;
+
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+
+  --app-success-bg: #dcfce7;
+  --app-success-text: #15803d;
+  --app-danger-bg: #fee2e2;
+  --app-danger-text: #b91c1c;
+  --app-danger-border: #fecaca;
+  --app-warning-bg: #fef3c7;
+  --app-warning-text: #b45309;
+
+  --app-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --app-shadow-md: 0 14px 34px -18px rgb(15 23 42 / 0.22);
+
+  --app-radius: 16px;
+  --app-radius-sm: 11px;
+
+  --app-topbar-height: 72px;
+  --app-sidebar-width: 264px;
+
+  --mdc-filled-button-container-shape: 10px;
+  --mdc-outlined-button-container-shape: 10px;
+  --mdc-text-button-container-shape: 10px;
+  --mdc-protected-button-container-shape: 10px;
+  --mdc-dialog-container-shape: 18px;
+  --mdc-snackbar-container-shape: 12px;
+}
+
+html.dark-theme {
+  --app-bg: #0b1220;
+  --app-card: #111a2b;
+  --app-card-subtle: #0f172a;
+
+  --app-primary: #3b82f6;
+  --app-primary-hover: #60a5fa;
+  --app-primary-soft: #1e3a8a;
+
+  --app-text: #e2e8f0;
+  --app-text-muted: #94a3b8;
+
+  --app-border: #1e293b;
+  --app-border-strong: #334155;
+
+  --app-success-bg: #14532d;
+  --app-success-text: #bbf7d0;
+  --app-danger-bg: #7f1d1d;
+  --app-danger-text: #fecaca;
+  --app-danger-border: #7f1d1d;
+  --app-warning-bg: #78350f;
+  --app-warning-text: #fde68a;
+
+  --app-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --app-shadow-md: 0 18px 40px -20px rgb(0 0 0 / 0.65);
+
+  --app-topbar: #0b1220;
+  --app-sidebar: #0f172a;
+  --app-sidebar-active: #293d59;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--app-font);
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: var(--app-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.surface-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.page-load {
+  animation: page-fade-in 0.28s ease both;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Material dialog surface */
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-shape: 18px;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  padding: 0;
+}
+
+/* Material table */
+.mat-mdc-table {
+  background: transparent;
+}
+
+.mat-mdc-header-row {
+  height: 44px;
+}
+
+.mat-mdc-row {
+  height: 56px;
+}
+
+.mat-mdc-header-cell {
+  color: var(--app-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom-color: var(--app-border);
+}
+
+.mat-mdc-cell {
+  color: var(--app-text);
+  border-bottom-color: var(--app-border);
+  font-size: 0.875rem;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: var(--app-card-subtle);
+}
+
+/* Snackbar variants */
+.snack-success .mdc-snackbar__surface {
+  background: var(--app-success-bg) !important;
+}
+
+.snack-success .mdc-snackbar__label,
+.snack-success .mat-mdc-button {
+  color: var(--app-success-text) !important;
+}
+
+.snack-error .mdc-snackbar__surface {
+  background: var(--app-danger-bg) !important;
+}
+
+.snack-error .mdc-snackbar__label,
+.snack-error .mat-mdc-button {
+  color: var(--app-danger-text) !important;
+}
+
+/* Material form fields */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  font-size: 0.78rem;
+}
+
+/* Tooltips */
+.mat-mdc-tooltip .mdc-tooltip__surface {
+  font-size: 0.75rem;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--app-border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

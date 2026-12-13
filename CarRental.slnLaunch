@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "CarRental - API + Angular",
+    "Projects": [
+      {
+        "Path": "CarRental.Api\\CarRental.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "CarRental HTTP"
+      },
+      {
+        "Path": "CarRental.Angular\\CarRental.Angular.esproj",
+        "Action": "Start",
+        "DebugTarget": "Angular + Chrome"
+      }
+    ]
+  }
+]

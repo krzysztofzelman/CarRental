@@ -1,0 +1,59 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title class="dialog-title">
+    {{ t('vehicles.deleteTitle', { id: data.car.id }) }}
+  </h2>
+
+  <mat-dialog-content class="dialog-content">
+    <div class="delete-body">
+      <span class="delete-body__icon">
+        <app-icon name="alert" [size]="22" />
+      </span>
+      <p>{{ t('vehicles.deleteQuestion', { brand: data.car.brand, model: data.car.model }) }}</p>
+    </div>
+
+    @if (error(); as deleteError) {
+      <app-error-state [error]="deleteError" [showRetry]="false" />
+    }
+
+    @if (noticeMessageKey(); as messageKey) {
+      <div class="write-notice" role="alert">
+        <span class="write-notice__icon">
+          <app-icon name="alert" [size]="20" />
+        </span>
+        <div class="write-notice__body">
+          <h3>{{ t('vehicles.writeUnconfirmedTitle') }}</h3>
+          <p>{{ t(messageKey) }}</p>
+          @if (unconfirmed()) {
+            <button
+              mat-stroked-button
+              type="button"
+              class="write-notice__action"
+              [disabled]="checking()"
+              (click)="checkOutcome()"
+            >
+              {{ checking() ? t('vehicles.checking') : t('vehicles.checkOutcome') }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button type="button" [disabled]="deleting()" (click)="cancel()">
+      {{ t('common.cancel') }}
+    </button>
+    <button
+      mat-flat-button
+      class="delete-button"
+      type="button"
+      [disabled]="deleting() || unconfirmed()"
+      (click)="confirm()"
+    >
+      @if (deleting()) {
+        <mat-spinner class="button-spinner" [diameter]="16" aria-hidden="true" />
+      }
+      {{ deleting() ? t('common.deleting') : t('vehicles.deleteConfirm') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

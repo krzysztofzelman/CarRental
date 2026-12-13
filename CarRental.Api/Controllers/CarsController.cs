@@ -44,13 +44,14 @@ namespace CarRental.Api.Controllers
         }
 
         [HttpGet("search")]
-
         public ActionResult Search(string brand)
         {
             var cars = _context.Cars
                 .Where(car => car.Brand == brand)
+                .ToList()
                 .OrderByDescending(car => car.DailyPrice)
                 .ToList();
+
             return Ok(cars);
         }
 

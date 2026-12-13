@@ -1,0 +1,61 @@
+<ng-container *transloco="let t">
+  <header class="topbar">
+    @if (isMobile()) {
+      <button
+        class="topbar__icon-button topbar__menu"
+        type="button"
+        (click)="menuClick.emit()"
+        [attr.aria-label]="t('app.openMenu')"
+      >
+        <app-icon name="menu" [size]="21" />
+      </button>
+    }
+
+    <div class="topbar__titles">
+      <span class="topbar__section">{{ t(sectionTitleKey()) }}</span>
+      <span class="topbar__tagline">{{ t('app.tagline') }}</span>
+    </div>
+
+    <div class="topbar__actions">
+      <div class="lang-switch" role="group" [attr.aria-label]="t('app.language')">
+        <button
+          type="button"
+          class="lang-switch__button"
+          [class.lang-switch__button--active]="language.language() === 'en'"
+          [attr.aria-pressed]="language.language() === 'en'"
+          (click)="setLanguage('en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          class="lang-switch__button"
+          [class.lang-switch__button--active]="language.language() === 'pl'"
+          [attr.aria-pressed]="language.language() === 'pl'"
+          (click)="setLanguage('pl')"
+        >
+          PL
+        </button>
+      </div>
+
+      <button
+        class="topbar__icon-button"
+        type="button"
+        (click)="theme.toggle()"
+        [matTooltip]="theme.isDark() ? t('app.themeLight') : t('app.themeDark')"
+        [attr.aria-label]="theme.isDark() ? t('app.themeLight') : t('app.themeDark')"
+      >
+        <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="19" />
+      </button>
+
+      <span
+        class="topbar__avatar"
+        role="img"
+        [matTooltip]="t('app.account')"
+        [attr.aria-label]="t('app.account')"
+      >
+        <app-icon name="user" [size]="18" />
+      </span>
+    </div>
+  </header>
+</ng-container>

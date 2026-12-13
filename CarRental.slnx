@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="CarRental.Angular/CarRental.Angular.esproj">
+    <Build />
+    <Deploy />
+  </Project>
   <Project Path="CarRental.Api/CarRental.Api.csproj" />
-  <Project Path="CarRental.Web/CarRental.Web.csproj" Id="988e2e38-d1da-4129-aff6-114f5cb7c803" />
 </Solution>

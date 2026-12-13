@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7204101">
+  <PropertyGroup>
+    <StartupCommand>node scripts/visual-studio.mjs</StartupCommand>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+    <ShouldRunBuildScript>true</ShouldRunBuildScript>
+    <BuildCommand>npm run build</BuildCommand>
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\car-rental-angular\browser</BuildOutputFolder>
+  </PropertyGroup>
+  <Target Name="PrepareAngular" BeforeTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="node scripts/f5.mjs check-ports" Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(Configuration)' == 'Debug'" />
+    <Exec Command="npm ci" Condition="!Exists('node_modules/@angular/cli/bin/ng.js')" />
+  </Target>
+</Project>

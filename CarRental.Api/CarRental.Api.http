@@ -45,3 +45,8 @@ GET {{CarRental.Api_HostAddress}}/Cars/search?brand=BMW
 Accept: application/json
 
 ###
+
+GET {{CarRental.Api_HostAddress}}/Cars/search?brand=BMW
+Accept: application/json
+
+###

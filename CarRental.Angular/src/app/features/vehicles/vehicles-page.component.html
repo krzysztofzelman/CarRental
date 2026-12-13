@@ -1,0 +1,144 @@
+<ng-container *transloco="let t">
+  <div class="page-load">
+    <app-page-header [title]="t('vehicles.title')" [subtitle]="t('vehicles.subtitle')">
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        class="header-action"
+        [disabled]="!canAdd()"
+        (click)="openAdd()"
+      >
+        <span class="button-content">
+          <app-icon name="plus" [size]="17" />
+          {{ t('vehicles.addCar') }}
+        </span>
+      </button>
+    </app-page-header>
+
+    <section class="filters surface-card">
+      <form class="filters__search" [formGroup]="searchForm" (ngSubmit)="submitSearch()">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+          <mat-label>{{ t('vehicles.searchLabel') }}</mat-label>
+          <input
+            matInput
+            formControlName="brand"
+            [placeholder]="t('vehicles.searchPlaceholder')"
+            autocomplete="off"
+            spellcheck="false"
+            (input)="onSearchInput()"
+          />
+          <mat-hint>{{ t('vehicles.searchHint') }}</mat-hint>
+        </mat-form-field>
+
+        <div class="filters__buttons">
+          <button mat-flat-button color="primary" type="submit" [disabled]="busy()">
+            <span class="button-content">
+              <app-icon name="search" [size]="16" />
+              {{ t('common.search') }}
+            </span>
+          </button>
+          <button mat-stroked-button type="button" [disabled]="busy()" (click)="onClear()">
+            <span class="button-content">
+              <app-icon name="x" [size]="16" />
+              {{ t('common.clear') }}
+            </span>
+          </button>
+        </div>
+      </form>
+
+      @if (searchError()) {
+        <p class="search-error" role="alert">{{ t('vehicles.searchRequired') }}</p>
+      }
+
+      <div class="filters__filter">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('vehicles.filterLabel') }}</mat-label>
+          <mat-select
+            [value]="availability()"
+            (selectionChange)="setAvailability($event.value)"
+          >
+            @for (option of availabilityOptions; track option.value) {
+              <mat-option [value]="option.value">{{ t(option.labelKey) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          type="button"
+          class="refresh-button"
+          [disabled]="loading() || busy()"
+          [matTooltip]="t('common.refresh')"
+          [attr.aria-label]="t('common.refresh')"
+          (click)="refresh()"
+        >
+          <app-icon name="refresh" [size]="19" />
+        </button>
+      </div>
+    </section>
+
+    @if (showMeta()) {
+      <div class="list-meta">
+        <span class="list-meta__count">
+          @if (searchBrand(); as brand) {
+            {{ t('vehicles.showingSearch', { brand: brand, count: visibleCars().length }) }}
+          } @else {
+            {{ t('vehicles.showingList', { count: visibleCars().length }) }}
+          }
+        </span>
+        <span class="list-meta__note">{{ t('vehicles.listLimitNote') }}</span>
+      </div>
+    }
+
+    <section class="list surface-card">
+      @if (loading()) {
+        <div class="state" role="status">
+          <mat-spinner diameter="34" />
+          <span>{{ t('common.loading') }}</span>
+        </div>
+      } @else if (error(); as loadError) {
+        <div class="state-error">
+          <app-error-state
+            [error]="loadError"
+            [titleKey]="'vehicles.listErrorTitle'"
+            (retry)="retry()"
+          />
+        </div>
+      } @else if (visibleCars().length > 0) {
+        <app-vehicle-table
+          [cars]="visibleCars()"
+          [locale]="locale()"
+          [actionsDisabled]="actionsDisabled()"
+          (overflowChange)="tableOverflow.set($event)"
+          (details)="openDetails($event)"
+          (edit)="openEdit($event)"
+          (delete)="openDelete($event)"
+        />
+      } @else if (showFilteredEmpty()) {
+        <app-empty-state
+          icon="filter"
+          [title]="t('vehicles.emptyFilteredTitle')"
+          [message]="t('vehicles.emptyFilteredMessage')"
+        >
+          <button mat-stroked-button type="button" class="empty-action" (click)="onClear()">
+            {{ t('vehicles.clearFilters') }}
+          </button>
+        </app-empty-state>
+      } @else {
+        <app-empty-state
+          icon="car"
+          [title]="t('vehicles.emptyTitle')"
+          [message]="t('vehicles.emptyMessage')"
+        />
+      }
+    </section>
+
+    @if (tableOverflow() && showMeta() && visibleCars().length > 0) {
+      <p class="scroll-hint">
+        <app-icon name="info" [size]="14" />
+        <span>{{ t('vehicles.scrollHint') }}</span>
+      </p>
+    }
+  </div>
+</ng-container>

@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CarRental.Api",
+      "presentation": { "hidden": true },
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "api: build",
+      "program": "${workspaceFolder}/CarRental.Api/bin/Debug/net10.0/CarRental.Api.dll",
+      "cwd": "${workspaceFolder}/CarRental.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://127.0.0.1:5133"
+      },
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "CarRental.Angular.Server",
+      "presentation": { "hidden": true },
+      "type": "node",
+      "request": "launch",
+      "preLaunchTask": "angular: build",
+      "program": "${workspaceFolder}/CarRental.Angular/scripts/serve-dist.mjs",
+      "cwd": "${workspaceFolder}/CarRental.Angular",
+      "env": {
+        "PORT": "4200",
+        "API_HOST": "127.0.0.1",
+        "API_PORT": "5133"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "CarRental.Chrome",
+      "presentation": { "hidden": true },
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "app: wait ready",
+      "url": "http://127.0.0.1:4200/dashboard",
+      "webRoot": "${workspaceFolder}/CarRental.Angular"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "CarRental",
+      "preLaunchTask": "app: check ports",
+      "configurations": ["CarRental.Api", "CarRental.Angular.Server", "CarRental.Chrome"],
+      "stopAll": true,
+      "presentation": { "group": "CarRental", "order": 1 }
+    }
+  ]
+}

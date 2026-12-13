@@ -1,0 +1,115 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title class="dialog-title">
+    {{ isEdit ? t('vehicles.editTitle', { id: data.car?.id }) : t('vehicles.addTitle') }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <mat-dialog-content class="dialog-content">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ t('vehicles.form.brand') }}</mat-label>
+          <input
+            matInput
+            formControlName="brand"
+            required
+            autocomplete="off"
+            spellcheck="false"
+          />
+          @if (form.controls.brand.touched && form.controls.brand.hasError('required')) {
+            <mat-error>{{ t('vehicles.validation.brandRequired') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ t('vehicles.form.model') }}</mat-label>
+          <input
+            matInput
+            formControlName="model"
+            required
+            autocomplete="off"
+            spellcheck="false"
+          />
+          @if (form.controls.model.touched && form.controls.model.hasError('required')) {
+            <mat-error>{{ t('vehicles.validation.modelRequired') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>{{ t('vehicles.form.dailyPrice') }}</mat-label>
+          <input
+            matInput
+            formControlName="dailyPrice"
+            required
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="locale() === 'pl-PL' ? '120,50' : '120.50'"
+          />
+          @if (form.controls.dailyPrice.touched) {
+            @if (form.controls.dailyPrice.hasError('required')) {
+              <mat-error>{{ t('vehicles.validation.priceRequired') }}</mat-error>
+            } @else if (form.controls.dailyPrice.hasError('priceFormat')) {
+              <mat-error>{{ t('vehicles.validation.priceInvalid') }}</mat-error>
+            } @else if (form.controls.dailyPrice.hasError('pricePositive')) {
+              <mat-error>{{ t('vehicles.validation.pricePositive') }}</mat-error>
+            }
+          }
+        </mat-form-field>
+
+        <p class="field-hint">{{ t('vehicles.form.dailyPriceHint') }}</p>
+
+        @if (precisionWarning()) {
+          <p class="field-warning" role="status">{{ t('vehicles.form.precisionWarning') }}</p>
+        }
+
+        <div class="availability span-2">
+          <mat-slide-toggle formControlName="isAvailable">
+            {{ t('vehicles.form.availability') }}
+          </mat-slide-toggle>
+          <span class="availability__hint">{{ t('vehicles.form.availabilityHint') }}</span>
+        </div>
+      </div>
+
+      @if (error(); as submitError) {
+        <div class="error-slot">
+          <app-error-state [error]="submitError" [showRetry]="false" />
+        </div>
+      }
+
+      @if (noticeMessageKey(); as messageKey) {
+        <div class="write-notice" role="alert">
+          <span class="write-notice__icon">
+            <app-icon name="alert" [size]="20" />
+          </span>
+          <div class="write-notice__body">
+            <h3>{{ t(noticeTitleKey()) }}</h3>
+            <p>{{ t(messageKey) }}</p>
+            @if (!missing()) {
+              <button
+                mat-stroked-button
+                type="button"
+                class="write-notice__action"
+                [disabled]="checking()"
+                (click)="checkOutcome()"
+              >
+                {{ checking() ? t('vehicles.checking') : t('vehicles.checkOutcome') }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="dialog-actions">
+      <button mat-stroked-button type="button" [disabled]="submitting()" (click)="cancel()">
+        {{ t('common.cancel') }}
+      </button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="!canSubmit()">
+        @if (submitting()) {
+          <mat-spinner class="button-spinner" [diameter]="16" aria-hidden="true" />
+        }
+        {{ submitting() ? t('common.saving') : (isEdit ? t('vehicles.form.save') : t('vehicles.form.create')) }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</ng-container>

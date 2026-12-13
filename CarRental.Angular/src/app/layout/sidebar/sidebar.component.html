@@ -1,0 +1,37 @@
+<ng-container *transloco="let t">
+  <div class="sidebar">
+    <a class="brand" routerLink="/dashboard" (click)="navigate.emit()">
+      <span class="brand__mark">
+        <app-icon name="car" [size]="22" [strokeWidth]="1.9" />
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">{{ t('app.name') }}</span>
+        <span class="brand__tagline">{{ t('app.tagline') }}</span>
+      </span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="t('nav.sectionLabel')">
+      <span class="nav__label">{{ t('nav.sectionLabel') }}</span>
+
+      @for (item of items; track item.path) {
+        <a
+          class="nav__item"
+          [routerLink]="item.path"
+          routerLinkActive="nav__item--active"
+          ariaCurrentWhenActive="page"
+          (click)="navigate.emit()"
+        >
+          <app-icon [name]="item.icon" [size]="19" />
+          <span class="nav__text">{{ t(item.labelKey) }}</span>
+          @if (item.comingSoon) {
+            <span class="nav__badge" [matTooltip]="t('app.comingSoon')">{{ t('app.comingSoonShort') }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar__footer">
+      <span class="sidebar__version">CarRental · v1.0</span>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.vehicle-table {
+  width: 100%;
+  min-width: 760px;
+}
+
+.cell-id {
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell-brand {
+  font-weight: 650;
+}
+
+.cell-price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+
+.cell-actions {
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .cell-actions {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--app-card);
+    box-shadow: -10px 0 14px -16px rgb(15 23 42 / 0.55);
+  }
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  justify-content: flex-end;
+}
+
+.row-action {
+  --mdc-icon-button-state-layer-size: 34px;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  color: var(--app-text-muted);
+  border-radius: 8px;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.row-action:hover:not(:disabled) {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.row-action--danger:hover:not(:disabled) {
+  color: var(--app-danger-text);
+  background: var(--app-danger-bg);
+}
+
+.row-action:disabled {
+  opacity: 0.4;
+}

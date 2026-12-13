@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.shell {
+  height: 100dvh;
+  background: var(--app-bg);
+}
+
+.shell__sidenav {
+  width: var(--app-sidebar-width);
+  border: 0;
+  background: var(--app-sidebar);
+  color: var(--app-sidebar-text);
+}
+
+.shell__content {
+  background: var(--app-bg);
+  min-width: 0;
+}
+
+.shell__page {
+  max-width: 1560px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 26px clamp(18px, 2.8vw, 36px) 48px;
+}
+
+@media (max-width: 720px) {
+  .shell__page {
+    padding: 18px 14px 36px;
+  }
+}
