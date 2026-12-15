@@ -63,6 +63,24 @@
     "emptyMessage": "Endpoint listy floty nie zwrócił żadnych samochodów.",
     "errorTitle": "Nie udało się wczytać dashboardu"
   },
+  "pricing": {
+    "title": "Kalkulator kosztów wynajmu",
+    "dailyPrice": "Cena za dobę",
+    "days": "Liczba dni",
+    "lateDays": "Dni spóźnienia",
+    "calculate": "Oblicz",
+    "calculating": "Obliczanie…",
+    "price": "Koszt wynajmu",
+    "deposit": "Kaucja",
+    "initialPayment": "Początkowa wpłata",
+    "lateFee": "Kara za spóźniony zwrot",
+    "finalPrice": "Ostateczny koszt wynajmu",
+    "invalidPrice": "Podaj cenę większą od zera.",
+    "invalidDays": "Podaj dodatnią liczbę całkowitą.",
+    "invalidLateDays": "Podaj 0 lub dodatnią liczbę całkowitą.",
+    "invalidValues": "Sprawdź cenę, liczbę dni wynajmu i spóźnienie. Podane wartości mogą być za duże.",
+    "error": "Nie udało się obliczyć kosztu wynajmu. Spróbuj ponownie."
+  },
   "vehicles": {
     "title": "Pojazdy",
     "subtitle": "Wyszukuj, przeglądaj i zarządzaj pojazdami udostępnianymi przez CarRental API.",

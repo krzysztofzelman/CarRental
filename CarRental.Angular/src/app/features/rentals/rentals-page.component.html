@@ -1,0 +1,48 @@
+<ng-container *transloco="let t">
+  <div class="page-load">
+    <app-page-header [title]="t('pricing.title')" />
+
+    <form class="calculator surface-card" [formGroup]="form" (ngSubmit)="calculate()">
+      <div class="fields">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('pricing.dailyPrice') }}</mat-label>
+          <input matInput formControlName="dailyPrice" inputmode="decimal" required />
+          <span matTextSuffix>PLN</span>
+          <mat-error>{{ t('pricing.invalidPrice') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('pricing.days') }}</mat-label>
+          <input matInput formControlName="days" inputmode="numeric" required />
+          <mat-error>{{ t('pricing.invalidDays') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('pricing.lateDays') }}</mat-label>
+          <input matInput formControlName="lateDays" inputmode="numeric" required />
+          <mat-error>{{ t('pricing.invalidLateDays') }}</mat-error>
+        </mat-form-field>
+      </div>
+
+      <button mat-flat-button type="submit" [disabled]="pending()">
+        {{ pending() ? t('pricing.calculating') : t('pricing.calculate') }}
+      </button>
+
+      @if (errorKey()) {
+        <p role="alert">{{ t(errorKey()) }}</p>
+      }
+
+      <div class="results">
+        @let amounts = result();
+        @for (field of fields; track field) {
+          <div class="result">
+            <label [for]="field">{{ t('pricing.' + field) }}</label>
+            <output [id]="field" aria-live="polite">
+              {{ amounts ? (amounts[field] | pln: locale()) : '—' }}
+            </output>
+          </div>
+        }
+      </div>
+    </form>
+  </div>
+</ng-container>

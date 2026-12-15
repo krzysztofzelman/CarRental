@@ -36,7 +36,7 @@ const server = createServer((request, response) => {
   const requestUrl = request.url ?? '/';
   const pathname = new URL(requestUrl, 'http://localhost').pathname;
 
-  if (pathname === '/Cars' || pathname.startsWith('/Cars/')) {
+  if (pathname === '/Cars' || pathname.startsWith('/Cars/') || pathname === '/Pricing') {
     proxyToApi(request, response, pathname);
     return;
   }
@@ -86,7 +86,7 @@ const server = createServer((request, response) => {
 
 server.listen(port, '127.0.0.1', () => {
   console.log(`[serve] CarRental.Angular available at http://127.0.0.1:${port}/`);
-  console.log(`[serve] Proxying /Cars to http://${apiHost}:${apiPort}`);
+  console.log(`[serve] Proxying /Cars and /Pricing to http://${apiHost}:${apiPort}`);
   console.log('[serve] SPA fallback serves index.html for client-side routes.');
 });
 

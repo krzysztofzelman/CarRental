@@ -63,6 +63,24 @@
     "emptyMessage": "The fleet list endpoint did not return any cars.",
     "errorTitle": "Could not load the dashboard"
   },
+  "pricing": {
+    "title": "Rental cost calculator",
+    "dailyPrice": "Daily price",
+    "days": "Number of days",
+    "lateDays": "Days late",
+    "calculate": "Calculate",
+    "calculating": "Calculating…",
+    "price": "Rental cost",
+    "deposit": "Deposit",
+    "initialPayment": "Initial payment",
+    "lateFee": "Late return fee",
+    "finalPrice": "Final rental cost",
+    "invalidPrice": "Enter a price greater than zero.",
+    "invalidDays": "Enter a positive whole number.",
+    "invalidLateDays": "Enter 0 or a positive whole number.",
+    "invalidValues": "Check the daily price, rental days and days late. The values may be too large.",
+    "error": "Could not calculate the rental cost. Please try again."
+  },
   "vehicles": {
     "title": "Vehicles",
     "subtitle": "Search, inspect and manage every vehicle exposed by the CarRental API.",

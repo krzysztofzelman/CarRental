@@ -23,10 +23,10 @@ export const routes: Routes = [
       {
         path: 'rentals',
         loadComponent: () =>
-          import('./features/coming-soon/coming-soon-page.component').then(
-            (module) => module.ComingSoonPageComponent,
+          import('./features/rentals/rentals-page.component').then(
+            (module) => module.RentalsPageComponent,
           ),
-        data: { titleKey: 'nav.rentals', comingSoonSection: 'nav.rentals' },
+        data: { titleKey: 'nav.rentals' },
       },
       {
         path: 'customers',

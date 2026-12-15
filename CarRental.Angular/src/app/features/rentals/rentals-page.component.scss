@@ -1,0 +1,71 @@
+.calculator {
+  max-width: 660px;
+  padding: clamp(16px, 3vw, 28px);
+  display: grid;
+  gap: 22px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+[matTextSuffix] {
+  color: var(--app-text);
+}
+
+button {
+  justify-self: start;
+}
+
+[role='alert'] {
+  margin: 0;
+  color: var(--app-danger-text);
+}
+
+.results {
+  padding: 6px 20px;
+  background: var(--app-card-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-text-muted);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.result:last-child {
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+output {
+  margin-left: auto;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--app-text);
+  overflow-wrap: anywhere;
+}
+
+.result:last-child output {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  button {
+    justify-self: stretch;
+  }
+}

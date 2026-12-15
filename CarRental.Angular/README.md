@@ -54,7 +54,7 @@ Open **http://127.0.0.1:4200/**.
 
 `npm run start:dist` builds the production bundle and serves it through
 `scripts/serve-dist.mjs`, a small dependency-free HTTP server that proxies
-`/Cars` to `http://127.0.0.1:5133` and falls back to `index.html` for SPA routes.
+`/Cars` and `/Pricing` to `http://127.0.0.1:5133` and falls back to `index.html` for SPA routes.
 
 > **Important — path containing `#`**
 >
@@ -96,6 +96,7 @@ reactive forms, Angular Router and SCSS. No NgRx, Bootstrap, React or Vue.
 | POST | `/Cars` | Rejects `dailyPrice <= 0` with `400` |
 | PUT | `/Cars/{id}` | Rejects `dailyPrice <= 0`; `404` when missing |
 | DELETE | `/Cars/{id}` | `404` when missing |
+| POST | `/Pricing` | Accepts a positive `dailyPrice`, a positive integer `days` and a non-negative integer `lateDays` (defaults to 0). Returns `price`, `deposit`, `initialPayment`, `lateFee` and `finalPrice` in PLN. |
 
 TypeScript model:
 
@@ -119,6 +120,8 @@ default = relative requests through the dev proxy / production proxy).
   preview table and a link to Vehicles.
 - **Vehicles** — exact-brand search (Enter or button), Clear, client-side
   availability filter, PLN prices, details/edit/delete row actions, Add car.
+- **Rentals** — the calculator sends the daily rate, rental duration and days late
+  to the API and displays all five amounts calculated by `PricingService`.
 - **Dialogs** — Angular Material/CDK dialogs with focus trap, ARIA labelling,
   Escape handling and protection against closing while a write is in flight.
 - **Forms** — reactive forms, trimmed required text, positive decimal price
@@ -184,6 +187,7 @@ src/app/
     pipes/         pln, appNumber
   features/
     dashboard/     API-backed stats + preview table
+    rentals/       rental cost calculator
     vehicles/
       components/  vehicle table, form/details/delete dialogs
       data/        VehiclesStore, form validators
