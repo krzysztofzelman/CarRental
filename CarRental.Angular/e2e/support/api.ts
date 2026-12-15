@@ -60,7 +60,3 @@ export function formatPln(value: number, locale: string): string {
     maximumFractionDigits: 2,
   }).format(value)} PLN`;
 }
-
-export function delay(milliseconds: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}

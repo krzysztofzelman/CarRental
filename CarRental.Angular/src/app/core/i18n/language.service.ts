@@ -31,10 +31,6 @@ export class LanguageService {
   setLanguage(language: AppLanguage): void {
     this.language.set(language);
   }
-
-  toggle(): void {
-    this.language.update((current) => (current === 'en' ? 'pl' : 'en'));
-  }
 }
 
 function readInitialLanguage(document: Document): AppLanguage {

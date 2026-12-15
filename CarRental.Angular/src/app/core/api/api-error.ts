@@ -19,10 +19,6 @@ export class ApiError extends Error {
     return this.kind === 'http' && this.status === 404;
   }
 
-  get isConflict(): boolean {
-    return this.kind === 'http' && this.status === 409;
-  }
-
   /**
    * True when a failed write may still have been committed by the API.
    *

@@ -37,16 +37,6 @@ DELETE {{CarRental.Api_HostAddress}}/Cars/4
 GET {{CarRental.Api_HostAddress}}/Cars/999
 Accept: application/json
 
-###
-
-###
-
+### Search cars by brand
 GET {{CarRental.Api_HostAddress}}/Cars/search?brand=BMW
 Accept: application/json
-
-###
-
-GET {{CarRental.Api_HostAddress}}/Cars/search?brand=BMW
-Accept: application/json
-
-###

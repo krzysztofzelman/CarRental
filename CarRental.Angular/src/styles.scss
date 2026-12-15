@@ -119,7 +119,6 @@ html.dark-theme {
   --app-card-subtle: #f8fafc;
 
   --app-primary: #2563eb;
-  --app-primary-hover: #1d4ed8;
   --app-primary-soft: #dbeafe;
 
   --app-text: #0f172a;
@@ -144,13 +143,6 @@ html.dark-theme {
 
   --app-topbar-height: 72px;
   --app-sidebar-width: 264px;
-
-  --mdc-filled-button-container-shape: 10px;
-  --mdc-outlined-button-container-shape: 10px;
-  --mdc-text-button-container-shape: 10px;
-  --mdc-protected-button-container-shape: 10px;
-  --mdc-dialog-container-shape: 18px;
-  --mdc-snackbar-container-shape: 12px;
 }
 
 html.dark-theme {
@@ -159,7 +151,6 @@ html.dark-theme {
   --app-card-subtle: #0f172a;
 
   --app-primary: #3b82f6;
-  --app-primary-hover: #60a5fa;
   --app-primary-soft: #1e3a8a;
 
   --app-text: #e2e8f0;
@@ -253,23 +244,7 @@ a {
   }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Material dialog surface */
-.mat-mdc-dialog-container {
-  --mdc-dialog-container-shape: 18px;
-}
-
 .mat-mdc-dialog-container .mdc-dialog__surface {
   padding: 0;
 }

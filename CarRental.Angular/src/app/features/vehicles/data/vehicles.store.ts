@@ -57,7 +57,6 @@ export class VehiclesStore {
 
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(false);
-  readonly hasLoaded = signal(false);
   readonly error = signal<ApiError | null>(null);
   /** The request the user asked for (drives loading, retry and the spinner). */
   readonly activeRequest = signal<VehicleListRequest>(LIST_REQUEST);
@@ -271,7 +270,6 @@ export class VehiclesStore {
     // Metadata (brand and count) must describe the visible rows, not a request
     // that is still loading or one that failed.
     this.resultRequest.set(this.activeRequest());
-    this.hasLoaded.set(true);
   }
 
   private ensureIdle(): void {

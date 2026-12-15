@@ -8,8 +8,7 @@
     "themeLight": "Przełącz na jasny motyw",
     "themeDark": "Przełącz na ciemny motyw",
     "account": "Dekoracyjna ikona konta — logowanie nie jest częścią tego demo",
-    "openMenu": "Otwórz nawigację",
-    "closeMenu": "Zamknij nawigację"
+    "openMenu": "Otwórz nawigację"
   },
   "nav": {
     "sectionLabel": "Nawigacja główna",
@@ -26,7 +25,6 @@
     "refresh": "Odśwież",
     "cancel": "Anuluj",
     "close": "Zamknij",
-    "save": "Zapisz",
     "saving": "Zapisywanie…",
     "deleting": "Usuwanie…",
     "search": "Szukaj",
@@ -39,7 +37,6 @@
     "brand": "Marka",
     "model": "Model",
     "dailyPrice": "Cena dzienna",
-    "availability": "Dostępność",
     "backToDashboard": "Wróć do dashboardu",
     "notFoundTitle": "Nie znaleziono strony",
     "notFoundMessage": "Strona, której szukasz, nie istnieje.",

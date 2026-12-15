@@ -100,6 +100,17 @@ namespace CarRental.Api.Controllers
             _context.SaveChanges();
             return Ok(car);
         }
-        
+        [HttpGet("by-price")]
+        public ActionResult SearchByPrice(decimal maxPrice)
+        {
+            var cars = _context.Cars
+                .Where(car => car.DailyPrice <= maxPrice)
+                .ToList();
+
+            return Ok(cars);
+        }
+
+
+
     }
 }
