@@ -1,3 +1,4 @@
+using CarRental.Api.Data;
 using CarRental.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,6 +8,13 @@ namespace CarRental.Api.Controllers
     [Route("[controller]")]
     public class PricingController : ControllerBase
     {
+        private readonly AppDbContext _context;
+
+        public PricingController(AppDbContext context)
+        {
+            _context = context;
+        }
+
         [HttpPost]
         public ActionResult<PricingResponse> CalculatePrice(PricingRequest request)
         {

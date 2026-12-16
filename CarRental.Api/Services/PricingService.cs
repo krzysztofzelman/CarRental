@@ -1,4 +1,5 @@
-﻿namespace CarRental.Api.Services
+﻿using CarRental.Api.Models;
+namespace CarRental.Api.Services
 {
     public class PricingService
     {
@@ -31,6 +32,10 @@
         {
             return CalculatePrice() + CalculateLateFee();
         }
-        
+
+        public decimal CalculatePriceForCar (Car car, int rentalDays)
+        {
+            return car.DailyPrice * rentalDays;
+        }
     }
 }
