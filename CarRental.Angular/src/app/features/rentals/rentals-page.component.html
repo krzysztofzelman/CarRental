@@ -1,48 +1,175 @@
 <ng-container *transloco="let t">
   <div class="page-load">
     <app-page-header [title]="t('pricing.title')" />
+    @let car = fleetMode() ? form.controls.car.value : null;
+    <div class="calculator">
+      <form class="surface-card" [formGroup]="form" (ngSubmit)="calculate()">
+        <h2><app-icon name="calendar" />{{ t('pricing.details') }}</h2>
+        <div class="modes" role="radiogroup" [attr.aria-label]="t('pricing.mode')">
+          <label>
+            <input type="radio" name="mode" [checked]="fleetMode()" (change)="setFleetMode(true)" />
+            <app-icon name="car" [size]="18" />{{ t('pricing.fleet') }}
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="mode"
+              [checked]="!fleetMode()"
+              (change)="setFleetMode(false)"
+            />
+            <app-icon name="edit" [size]="17" />{{ t('pricing.manual') }}
+          </label>
+        </div>
 
-    <form class="calculator surface-card" [formGroup]="form" (ngSubmit)="calculate()">
-      <div class="fields">
+        @if (fleetMode()) {
+          @if (loadingCars()) {
+            <div class="notice" role="status">
+              <mat-spinner diameter="22" />{{ t('common.loading') }}
+            </div>
+          } @else if (carsError(); as error) {
+            <app-error-state
+              [error]="error"
+              titleKey="vehicles.listErrorTitle"
+              (retry)="loadCars()"
+            />
+          } @else {
+            @if (cars().length) {
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ t('pricing.car') }}</mat-label>
+                <mat-select formControlName="car" required>
+                  <mat-select-trigger>
+                    @if (car) {
+                      {{ car.brand }} {{ car.model }} · #{{ car.id }}
+                    }
+                  </mat-select-trigger>
+                  @for (vehicle of cars(); track vehicle.id) {
+                    <mat-option [value]="vehicle" [disabled]="!vehicle.isAvailable">
+                      <span class="option">
+                        <strong>{{ vehicle.brand }} {{ vehicle.model }} · #{{ vehicle.id }}</strong>
+                        <span
+                          >{{ vehicle.dailyPrice | pln: locale() }} {{ t('pricing.perDay') }}</span
+                        >
+                        <app-status-pill [available]="vehicle.isAvailable" />
+                      </span>
+                    </mat-option>
+                  }
+                </mat-select>
+                <mat-hint>{{ t('pricing.limit') }}</mat-hint>
+                <mat-error>{{ t('pricing.chooseCar') }}</mat-error>
+              </mat-form-field>
+            }
+            @if (!hasAvailableCars()) {
+              <div class="notice" role="status">
+                {{ t(cars().length ? 'pricing.noneAvailable' : 'pricing.noCars') }}
+                <button mat-button type="button" (click)="loadCars()">
+                  {{ t('common.refresh') }}
+                </button>
+              </div>
+            }
+          }
+        }
+
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>{{ t('pricing.dailyPrice') }}</mat-label>
-          <input matInput formControlName="dailyPrice" inputmode="decimal" required />
-          <span matTextSuffix>PLN</span>
+          @if (fleetMode()) {
+            <input
+              matInput
+              readonly
+              [value]="car ? formatDecimalInput(car.dailyPrice, locale()) : ''"
+            />
+          } @else {
+            <input matInput formControlName="dailyPrice" inputmode="decimal" required />
+          }
           <mat-error>{{ t('pricing.invalidPrice') }}</mat-error>
+          <span matTextSuffix>PLN</span>
         </mat-form-field>
 
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>{{ t('pricing.days') }}</mat-label>
-          <input matInput formControlName="days" inputmode="numeric" required />
-          <mat-error>{{ t('pricing.invalidDays') }}</mat-error>
-        </mat-form-field>
+        <div class="days">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t('pricing.days') }}</mat-label>
+            <input matInput formControlName="days" inputmode="numeric" required />
+            <mat-error>{{ t('pricing.invalidDays') }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t('pricing.lateDays') }}</mat-label>
+            <input matInput formControlName="lateDays" inputmode="numeric" required />
+            <mat-error>{{ t('pricing.invalidLateDays') }}</mat-error>
+          </mat-form-field>
+        </div>
 
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>{{ t('pricing.lateDays') }}</mat-label>
-          <input matInput formControlName="lateDays" inputmode="numeric" required />
-          <mat-error>{{ t('pricing.invalidLateDays') }}</mat-error>
-        </mat-form-field>
-      </div>
+        <button mat-flat-button type="submit" [disabled]="pending() || (fleetMode() && !car)">
+          {{ pending() ? t('pricing.calculating') : t('pricing.calculate') }}
+        </button>
+        @if (errorKey()) {
+          <p role="alert">{{ t(errorKey()) }}</p>
+        }
+      </form>
 
-      <button mat-flat-button type="submit" [disabled]="pending()">
-        {{ pending() ? t('pricing.calculating') : t('pricing.calculate') }}
-      </button>
-
-      @if (errorKey()) {
-        <p role="alert">{{ t(errorKey()) }}</p>
-      }
-
-      <div class="results">
-        @let amounts = result();
-        @for (field of fields; track field) {
-          <div class="result">
-            <label [for]="field">{{ t('pricing.' + field) }}</label>
-            <output [id]="field" aria-live="polite">
-              {{ amounts ? (amounts[field] | pln: locale()) : '—' }}
-            </output>
+      <section class="summary surface-card" [attr.aria-busy]="pending()">
+        <h2><app-icon name="chart" />{{ t('pricing.summary') }}</h2>
+        @let quote = result();
+        @if (quote) {
+          <div class="terms">
+            <strong>
+              @if (car) {
+                {{ car.brand }} {{ car.model }} · #{{ car.id }}
+              } @else {
+                {{ t('pricing.manual') }}
+              }
+            </strong>
+            <span>{{ quote.dailyPrice | pln: locale() }} {{ t('pricing.perDay') }}</span>
+            <span
+              >{{ t('pricing.days') }} <b>{{ quote.days | appNumber: locale() }}</b></span
+            >
+            <span
+              >{{ t('pricing.lateDays') }} <b>{{ quote.lateDays | appNumber: locale() }}</b></span
+            >
           </div>
         }
-      </div>
-    </form>
+        @let amounts = quote?.amounts;
+        <div class="upfront">
+          @for (field of upfrontFields; track field) {
+            <div class="row">
+              <label [for]="field">{{ t('pricing.' + field) }}</label>
+              <output [id]="field">{{ amounts ? (amounts[field] | pln: locale()) : '—' }}</output>
+            </div>
+          }
+        </div>
+        <div class="row before">
+          <label for="price">{{ t('pricing.price') }}</label>
+          <output id="price">{{ amounts ? (amounts.price | pln: locale()) : '—' }}</output>
+        </div>
+        <div class="discount" [class.awarded]="amounts && amounts.discountPercentage > 0">
+          <div>
+            <label for="discountPercentage">{{ t('pricing.discountPercentage') }}</label>
+            <output id="discountPercentage">{{
+              amounts ? (amounts.discountPercentage | appNumber: locale()) + '%' : '—'
+            }}</output>
+          </div>
+          <div>
+            <label for="discountAmount">{{ t('pricing.discountAmount') }}</label>
+            <output id="discountAmount">{{
+              amounts ? (amounts.discountAmount | pln: locale()) : '—'
+            }}</output>
+          </div>
+        </div>
+        <div class="row after">
+          <label for="priceAfterDiscount">{{ t('pricing.priceAfterDiscount') }}</label>
+          <output id="priceAfterDiscount">{{
+            amounts ? (amounts.priceAfterDiscount | pln: locale()) : '—'
+          }}</output>
+        </div>
+        <div class="row">
+          <label for="lateFee">{{ t('pricing.lateFee') }}</label>
+          <output id="lateFee">{{ amounts ? (amounts.lateFee | pln: locale()) : '—' }}</output>
+        </div>
+        <div class="row total">
+          <label for="finalPrice">{{ t('pricing.finalPrice') }}</label>
+          <output id="finalPrice">{{
+            amounts ? (amounts.finalPrice | pln: locale()) : '—'
+          }}</output>
+        </div>
+      </section>
+    </div>
   </div>
 </ng-container>

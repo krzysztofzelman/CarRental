@@ -96,7 +96,7 @@ reactive forms, Angular Router and SCSS. No NgRx, Bootstrap, React or Vue.
 | POST | `/Cars` | Rejects `dailyPrice <= 0` with `400` |
 | PUT | `/Cars/{id}` | Rejects `dailyPrice <= 0`; `404` when missing |
 | DELETE | `/Cars/{id}` | `404` when missing |
-| POST | `/Pricing` | Accepts a positive `dailyPrice`, a positive integer `days` and a non-negative integer `lateDays` (defaults to 0). Returns `price`, `deposit`, `initialPayment`, `lateFee` and `finalPrice` in PLN. |
+| POST | `/Pricing` | Accepts a positive `dailyPrice`, a positive integer `days` and a non-negative integer `lateDays` (defaults to 0). Returns `discountPercentage` in percentage points and `price`, `deposit`, `initialPayment`, `discountAmount`, `priceAfterDiscount`, `lateFee` and `finalPrice` in PLN. |
 
 TypeScript model:
 
@@ -120,8 +120,14 @@ default = relative requests through the dev proxy / production proxy).
   preview table and a link to Vehicles.
 - **Vehicles** — exact-brand search (Enter or button), Clear, client-side
   availability filter, PLN prices, details/edit/delete row actions, Add car.
-- **Rentals** — the calculator sends the daily rate, rental duration and days late
-  to the API and displays all five amounts calculated by `PricingService`.
+- **Rentals** — select an available car from the first 10 returned by `GET /Cars`
+  or enter a manual rate. The calculator sends the daily rate, rental duration
+  and days late to `POST /Pricing`. The current endpoint accepts no car ID, so
+  it cannot recheck the selected car's availability or rate.
+  The summary requires all eight numeric fields, including zero discounts.
+  The API bases the deposit and initial payment on the price before discount.
+  It includes the discount and late fee in `finalPrice`. Angular formats the
+  returned values without recalculating them.
 - **Dialogs** — Angular Material/CDK dialogs with focus trap, ARIA labelling,
   Escape handling and protection against closing while a write is in flight.
 - **Forms** — reactive forms, trimmed required text, positive decimal price
@@ -246,9 +252,10 @@ It refuses to start if port 5133 is already in use. On Windows Playwright
 force-kills web servers, so the next run removes its own marked leftover
 directory before creating a new one.
 
-30 tests cover:
+The end-to-end tests cover:
 
 - dashboard numbers vs API, navigation;
+- fleet selection, manual rates, pricing results, validation and retry on mobile;
 - exact search, availability filter, Clear, empty/required search;
 - add/details/edit/delete, validation (including whitespace and malformed
   grouping), single POST on double submit;

@@ -37,7 +37,10 @@ namespace CarRental.Api.Controllers
                     Deposit: pricing.CalculateDeposit(),
                     InitialPayment: pricing.CalculateInitialPayment(),
                     LateFee: pricing.CalculateLateFee(),
-                    FinalPrice: pricing.CalculateFinalPrice()));
+                    FinalPrice: pricing.CalculateFinalPriceAfterDiscount(),
+                    DiscountPercentage: pricing.CalculateDiscount(request.Days) * 100m,
+                    DiscountAmount: pricing.CalculateDiscountAmount(),
+                    PriceAfterDiscount: pricing.CalculatePriceAfterDiscount()));
             }
             catch (OverflowException)
             {
@@ -53,5 +56,8 @@ namespace CarRental.Api.Controllers
         decimal Deposit,
         decimal InitialPayment,
         decimal LateFee,
-        decimal FinalPrice);
+        decimal FinalPrice,
+        decimal DiscountPercentage,
+        decimal DiscountAmount,
+        decimal PriceAfterDiscount);
 }

@@ -37,5 +37,40 @@ namespace CarRental.Api.Services
         {
             return car.DailyPrice * rentalDays;
         }
+        public decimal CalculateDiscount(int rentalDays)
+        {
+            if (rentalDays >= 15)
+            {
+                return 0.15m;
+            }
+            else if (rentalDays >= 8)
+            {
+                return 0.10m;
+            }
+            else if (rentalDays >= 4)
+            {
+                return 0.05m;
+            }
+            else
+            {
+                return 0m;
+            }
+        }
+        public decimal CalculateDiscountAmount()
+        {
+            return CalculatePrice() * CalculateDiscount(days);
+        }
+
+         public decimal CalculatePriceAfterDiscount()
+        {
+            return CalculatePrice() - CalculateDiscountAmount();
+        }
+
+        public decimal CalculateFinalPriceAfterDiscount()
+        {
+            return CalculatePriceAfterDiscount() + CalculateLateFee();
+        }
+
+
     }
 }
